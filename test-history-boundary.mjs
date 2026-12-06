@@ -14,12 +14,13 @@ function write(root,name,value){const file=path.join(root,name);fs.mkdirSync(pat
 function fixture(engine=lab){
   const id='history-boundary-'+randomUUID(),root=path.join(engine,'profiles',id);roots.push(root);
   write(root,'workspace.json',JSON.stringify({schema_version:1,profile_id:id}));
-  write(root,'config/profile.yml',{candidate:{full_name:'Fictional History Review',email:'history.review@example.test',location:'Remote'},target_roles:{primary:['Product Designer']},location:{country:'United States'},search_preferences:{target_locations:['Remote']}});
+  const name=`Fictional History Review ${id}`;
+  write(root,'config/profile.yml',{candidate:{full_name:name,email:`${id}@example.test`,location:'Remote'},target_roles:{primary:['Product Designer']},location:{country:'United States'},search_preferences:{target_locations:['Remote']}});
   write(root,'config/documents.yml',{schema_version:1,paths:{output_root:'output',staging_root:'output/staging',interview_root:'interview-prep'},artifacts:{pdf:false,docx:false,cover_letter:false},evidence:{enabled:false,title:'',source_path:'evidence/custom.md'},presentation:{header_location:'candidate'}});
   write(root,'portals.yml',{title_filter:{positive:['Product Designer'],negative:[]},tracked_companies:[{name:'Fictional Boundary Co',careers_url:'https://job-boards.greenhouse.io/fictional-boundary',api:'https://boards-api.greenhouse.io/v1/boards/fictional-boundary/jobs',enabled:true}],search_queries:[{query:'Product Designer',enabled:true}]});
   write(root,'config/job-scan.yml',{schema_version:1,preset:'general',sources:[{id:'ats_companies',enabled:true}],manual_sources:[],search:{queries:['Product Designer'],locations:['Remote'],workplace_types:['remote']},title_filter:{positive:['Product Designer'],negative:[]},scan:{days:7,max_queries_per_source:1,deduplicate:false,continue_on_error:false},pipeline:{after_scan:'discovery_only',application_submission:'manual'}});
   write(root,'modes/_profile.md','# Fictional preferences\n'+'Confirmed fictional search preferences. '.repeat(8));
-  write(root,'cv.md','# Fictional History Review\nFictional scanner-only fixture source.\n');
+  write(root,'cv.md',`# ${name}\nFictional scanner-only fixture source.\n`);
   write(root,'data/pipeline.md','# Pipeline\n\n## Pendientes\n\n## Procesadas\n');
   write(root,'data/scan-history.tsv',original);
   write(root,'config/mock-http.json',JSON.stringify({jobs:[{title:'Product Designer',absolute_url:newUrl,location:{name:'Remote'}}]}));

@@ -37,7 +37,7 @@ outputs.
 The recipient runs:
 
 ```bash
-npm install
+npm ci
 npm run setup
 claude
 ```

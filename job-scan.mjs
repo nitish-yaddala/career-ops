@@ -36,7 +36,7 @@ Usage:
   node job-scan.mjs plan [--json]
   node job-scan.mjs scan [--dry-run]
 
-The scan command runs only reviewed scanner IDs from config/job-scan.yml.
+The scan command runs enabled built-in scanners and the profile's tested portal recipes.
 It never submits an application, logs into a portal, or starts recurring work.`;
 }
 
@@ -262,7 +262,7 @@ function runDedup() {
   };
 }
 
-function scan(options) {
+async function scan(options) {
   const onboarding = getOnboardingStatus(ROOT);
   if (!onboarding.scan_ready) {
     throw new Error(`Onboarding is incomplete: ${onboarding.errors.join(' ')}`);
@@ -282,7 +282,20 @@ function scan(options) {
   const results = [];
 
   for (const scanner of enabled) {
-    const result = runScanner(scanner, env);
+    let result;
+    if (scanner.portal) {
+      try {
+        const { scanPortal } = await import('./lib/portal-scan.mjs');
+        const sourceOutcome = await scanPortal(RUNTIME, resolved, scanner.portal);
+        console.log(`Portal ${scanner.id}: ${sourceOutcome.added} added from ${sourceOutcome.listings_seen} listings${sourceOutcome.truncated ? ' (page or listing limit reached)' : ''}.`);
+        result = { id: scanner.id, ok: true, source_outcome: sourceOutcome };
+      } catch (error) {
+        console.error(`Portal ${scanner.id}: ${error.message}`);
+        result = { id: scanner.id, ok: false, error: error.message, manual_url: scanner.portal.url };
+      }
+    } else {
+      result = runScanner(scanner, env);
+    }
     results.push(result);
     if (!result.ok && resolved.config.scan.continue_on_error !== true) break;
   }
@@ -329,7 +342,7 @@ function status(options) {
   return { onboarding, scan: scanConfig };
 }
 
-function main() {
+async function main() {
   const { command, options } = parseArgs(RUNTIME.args);
   if (options.help) {
     console.log(usage());
@@ -345,7 +358,7 @@ function main() {
   } else if (command === 'plan') {
     result = plan(options);
   } else if (command === 'scan') {
-    result = scan(options);
+    result = await scan(options);
   } else {
     throw new Error(`Unknown command: ${command}`);
   }
@@ -363,9 +376,7 @@ function main() {
   }
 }
 
-try {
-  main();
-} catch (error) {
+main().catch(error => {
   console.error(`job-scan.mjs failed: ${error.message}`);
-  process.exit(1);
-}
+  process.exitCode = 1;
+});

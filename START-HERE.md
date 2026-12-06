@@ -11,13 +11,16 @@ It does not submit applications. You review the files and apply yourself.
 
 Requirements:
 
-- Node.js 18 or later
-- Claude Code for the included Claude skill and agents
+- Node.js 22 or later
+- Codex or Claude Code for evaluation, research, resume writing and review
+- GitHub access to the private repository if installing from Git
 
-From this folder:
+Clone the repository after the owner grants you access, then install the locked dependencies:
 
 ```bash
-npm install
+gh repo clone nitish-yaddala/career-ops
+cd career-ops
+npm ci
 npx playwright install chromium
 ```
 
@@ -26,10 +29,11 @@ sources.
 
 ## 2. Create your private profile
 
-Run:
+Create and set up a named workspace:
 
 ```bash
-npm run setup
+npm run career-ops -- profile create alex --preset general
+npm run career-ops -- profile setup alex --replace
 ```
 
 The wizard asks for:
@@ -44,14 +48,15 @@ The wizard asks for:
 Use the general preset for any profession. Use the security preset only when
 security work is part of your confirmed target.
 
-Markdown and text resumes become `cv.md`. A PDF or word-processing document is
-copied into `inputs/`; its text still must be extracted and confirmed in `cv.md`
+For a named profile, use the [master-resume intake](docs/MASTER-RESUME.md) to
+import the full history, answer any open questions and confirm the generated view
 before document generation.
 
 ## 3. Check readiness
 
 ```bash
-npm run doctor
+npm run doctor -- --profile alex
+npm run career-ops -- run --profile alex --through discover --dry-run
 ```
 
 Fix every blocking item it reports. Contact details are optional for scanning,
@@ -70,10 +75,11 @@ Useful commands:
 | Goal | Command |
 |---|---|
 | Find matching jobs | `/job-scan` |
-| Preview a scan without network or writes | `node job-scan.mjs scan --dry-run` |
+| Preview a scan without network or writes | `node job-scan.mjs scan --profile alex --dry-run` |
 | Process a job description or URL | `/pipeline <job URL or description>` |
 | Verify existing role files | `/verify <role directory>` |
-| Recheck setup | `node candidate-context.mjs --status --json` |
+| Recheck setup | `node candidate-context.mjs --profile alex --status --json` |
+| Add and test a public portal | [Portal recipe guide](docs/PORTAL-RECIPES.md) |
 
 The general defaults cover LinkedIn and configured Greenhouse, Lever, Ashby, and
 Workday boards. Indeed, Glassdoor, and Google Jobs are provided as links for you

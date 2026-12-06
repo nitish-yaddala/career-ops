@@ -1,4 +1,4 @@
-# Job Scan Portable
+# Career Ops
 
 Job Scan Portable is a configurable local career-operations system. It combines
 the custom `job-scan` discovery workflow with the complete application-material
@@ -29,11 +29,13 @@ trackers, reports, and outputs are supplied separately during setup.
 ## Quick start
 
 ```bash
-npm install
+gh repo clone nitish-yaddala/career-ops
+cd career-ops
+npm ci
 npx playwright install chromium
-npm run setup
-npm run doctor
-claude
+npm run career-ops -- profile create alex --preset general
+npm run career-ops -- profile setup alex --replace
+npm run career-ops -- run --profile alex --through discover --dry-run
 ```
 
 Then use `/job-scan` for discovery or `/pipeline` for a job description or URL.
@@ -49,6 +51,10 @@ The security preset keeps reviewed security-focused boards. Broad-source
 queries, locations, work mode, and title filters are rebuilt from the
 recipient's confirmed profile; specialist feeds remain security-focused.
 Regional sources are enabled only when locations match.
+
+Each profile can also register, test and enable its own public job portals.
+A successful probe saves a reusable extraction recipe in that profile. See
+[Portal recipes](docs/PORTAL-RECIPES.md).
 
 ## Candidate and system layers
 

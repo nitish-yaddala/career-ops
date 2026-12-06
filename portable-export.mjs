@@ -70,6 +70,15 @@ const ALLOWED_TRACKED_PREFIXES = [
 ];
 
 const EXTRA_FILES = [
+  'docs/PORTAL-RECIPES.md',
+  '.agents/skills/portal-learning/SKILL.md',
+  '.claude/skills/portal-learning/SKILL.md',
+  'lib/portal-config.mjs',
+  'lib/portal-command.mjs',
+  'lib/portal-public-http.mjs',
+  'lib/portal-reader.mjs',
+  'lib/portal-scan.mjs',
+  'test-portal-recipes.mjs',
   'career-ops.mjs',
   'hook-dispatch.mjs',
   'master-resume.mjs',
@@ -251,6 +260,8 @@ const BLOCKED_EXACT = new Set([
   'config/profile-contact.json',
   'config/work-authorization.md',
   'config/legacy-company-inventory.json',
+  'config/portal-recipes.json',
+  'master-resume.yml',
   'examples/ats-normalization-test.md',
 ]);
 

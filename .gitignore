@@ -4,10 +4,9 @@ article-digest.md
 applications/
 inputs/*
 !inputs/.gitkeep
-data/applications.md
-data/pipeline.md
-data/scan-history.tsv
-reports/*.md
+data/*
+!data/.gitkeep
+reports/*
 !reports/.gitkeep
 output/*
 !output/.gitkeep
@@ -27,6 +26,7 @@ config/job-scan.yml
 config/profile-contact.json
 config/work-authorization.md
 config/legacy-company-inventory.json
+config/portal-recipes.json
 portals.yml
 modes/_profile.md
 modes/_scan-profile.md
@@ -54,6 +54,9 @@ career-dashboard
 
 # Private multi-candidate workspaces and agent execution state
 profiles/
+master-resume.yml
+.env
+.env.*
 .superpowers/
 .profile-runtime-test-*/
 .test-profile-runtime-*/

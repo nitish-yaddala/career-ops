@@ -1,9 +1,13 @@
 {
   "name": "job-scan-portable",
   "version": "2.0.0-portable.1",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
   "description": "Configurable job discovery and verified application-material system",
   "scripts": {
-    "test": "node test-all.mjs --candidate-config && node test-document-tooling.mjs && node test-portable-prompts.mjs && npm run test:profiles && npm run test:performance",
+    "test": "node test-all.mjs --candidate-config && node test-document-tooling.mjs && node test-portable-prompts.mjs && npm run test:profiles && npm run test:performance && node --test test-portal-recipes.mjs",
     "test:performance": "node test-agent-handoff.mjs && node test-handoff-runtime.mjs && node test-renderer-workflow.mjs && node test-renderer-session.mjs",
     "setup": "node setup.mjs",
     "onboard": "node onboard.mjs",
@@ -37,12 +41,15 @@
   "homepage": "https://santifer.io",
   "repository": {
     "type": "git",
-    "url": "https://github.com/santifer/career-ops"
+    "url": "https://github.com/nitish-yaddala/career-ops"
   },
   "license": "MIT",
   "dependencies": {
+    "cheerio": "1.2.0",
     "docx": "^9.7.1",
-    "js-yaml": "^4.3.1",
-    "playwright": "^1.58.1"
+    "ipaddr.js": "2.5.0",
+    "js-yaml": "4.3.2",
+    "playwright": "^1.58.1",
+    "robots-parser": "3.1.2"
   }
 }

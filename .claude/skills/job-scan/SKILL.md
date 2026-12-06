@@ -15,6 +15,8 @@ examples below are legacy mode only. New people follow `docs/PROFILES.md` and
 `docs/MASTER-RESUME.md`, including the comprehensive master request and gap questions.
 Named discovery uses `career-ops.mjs run --profile <id> --through deduplicate`;
 report actual stage/source results and continue any pending agent task as documented.
+For an additional public portal, use the portal-learning skill and
+`docs/PORTAL-RECIPES.md` to test a recipe in the selected profile.
 
 1. Run `node candidate-context.mjs --json`.
 2. Read `cv.md`, `config/profile.yml`, `config/documents.yml`, and

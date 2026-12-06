@@ -27,6 +27,7 @@ Never include these files in a shared copy:
 | `article-digest.md` | Evidence library |
 | `interview-prep/*` | Story bank and interview material |
 | `portals.yml` | Candidate company and portal choices |
+| `config/portal-recipes.json` | Profile-local custom portals and tested extraction recipes |
 | `data/*` | Trackers, scan history, and outcomes |
 | `jds/*` | Saved job descriptions |
 | `reports/*` | Evaluation reports |

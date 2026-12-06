@@ -33,6 +33,10 @@ name `source-command-scan` is retained as an alias.
 Indeed, Glassdoor, and Google Jobs are defaults, but they are not silently
 scraped. Their login and anti-bot boundaries are respected.
 
+For a board outside the built-in registry, use the [portal recipe workflow](PORTAL-RECIPES.md).
+Enabled recipes read public listings into the same profile pipeline and use
+its title, company, location and date checks.
+
 ## Setup
 
 From a profile:

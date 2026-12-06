@@ -14,6 +14,12 @@ const HELP=`career-ops — shared engine, private profile workspaces
 node career-ops.mjs profile create ID [--preset general|security]
 node career-ops.mjs profile list
 node career-ops.mjs policy-status
+node career-ops.mjs portal list --profile ID
+node career-ops.mjs portal add PORTAL --profile ID --url PUBLIC_URL [--company NAME] [--job-host HOST]
+node career-ops.mjs portal update PORTAL --profile ID [--url PUBLIC_URL] [--company NAME] [--job-host HOST]
+node career-ops.mjs portal learn PORTAL --profile ID [--recipe WORKSPACE_JSON]
+node career-ops.mjs portal test PORTAL --profile ID
+node career-ops.mjs portal enable|disable|manual PORTAL --profile ID
 node career-ops.mjs profile setup ID [existing setup options]
 node career-ops.mjs profile import-legacy ID [--dry-run]
 node career-ops.mjs status --profile ID [--run RUN] [--json]
@@ -92,7 +98,13 @@ export async function main(argv=process.argv.slice(2)){
   if(!argv.length||argv.includes('--help')||argv.includes('-h')){console.log(HELP);return;}
   if(argv[0]==='profile')return profileCommand(argv.slice(1));
   if(argv[0]==='policy-status'){const {inspectPolicyDependencies}=await import('./lib/policy-dependencies.mjs');console.log(JSON.stringify(inspectPolicyDependencies(ENGINE),null,2));return;}
-  const context=resolveWorkspaceContext(ENGINE,{argv,requireProfile:true}),[command,...rest]=context.args,options=parse(rest);
+  const context=resolveWorkspaceContext(ENGINE,{argv,requireProfile:true}),[command,...rest]=context.args;
+  if(command==='portal'){
+    const {portalCommand}=await import('./lib/portal-command.mjs');
+    console.log(JSON.stringify(await portalCommand(context,rest),null,2));
+    return;
+  }
+  const options=parse(rest);
   if(command==='lock-status'||command==='unlock'){
     const lockPath=assertWorkspacePath(context.workspaceRoot,path.join(context.workspaceRoot,'data','.career-ops.lock'));
     const lock=fs.existsSync(lockPath)?JSON.parse(fs.readFileSync(lockPath,'utf8')):null;

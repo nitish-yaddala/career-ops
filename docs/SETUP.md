@@ -3,7 +3,7 @@
 ## Prerequisites
 
 - [Claude Code](https://claude.ai/code) installed and configured
-- Node.js 18+ (for PDF generation and utility scripts)
+- Node.js 22 or later (for PDF generation and utility scripts)
 - (Optional) Go 1.21+ (for the dashboard TUI)
 
 ## Quick Start
@@ -12,7 +12,7 @@
 
 ```bash
 cd job-scan-portable
-npm install
+npm ci
 npx playwright install chromium
 ```
 

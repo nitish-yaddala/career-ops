@@ -67,9 +67,13 @@ test('configured company scanner changes its queue without appending history',()
 });
 
 test('public orchestrator and scanner child preserve the unterminated history boundary',()=>{
-  const engine=fs.mkdtempSync(path.join(lab,'.history-boundary-engine-'));engines.push(engine);
-  const manifest=JSON.parse(fs.readFileSync(path.join(lab,'SOURCE-MANIFEST.json'),'utf8'));
-  for(const file of [...manifest.files.map(entry=>entry.path),'lib/scan-history.mjs']){const target=path.join(engine,file);fs.mkdirSync(path.dirname(target),{recursive:true});fs.copyFileSync(path.join(lab,file),target);}
+  const sandbox=fs.mkdtempSync(path.join(lab,'.history-boundary-engine-'));
+  engines.push(sandbox);
+  const engine=path.join(sandbox,'engine');
+  const exported=spawnSync(process.execPath,[path.join(lab,'portable-export.mjs'),'--output',engine],{
+    cwd:lab, encoding:'utf8', timeout:30000
+  });
+  assert.equal(exported.status,0,exported.error?.message||exported.stdout+exported.stderr);
   const f=fixture(engine),scanner=path.join(engine,'scan.mjs'),source=fs.readFileSync(scanner,'utf8');
   // The child replaces only external HTTP; the actual scanner and helper execute unchanged.
   fs.writeFileSync(scanner,source.replace('import { scannerRuntime',`import ${JSON.stringify(pathToFileURL(f.preload).href)};\nimport { scannerRuntime`));

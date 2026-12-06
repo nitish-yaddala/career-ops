@@ -1,0 +1,70 @@
+schema_version: 2
+
+# Onboarding turns the broad source choices below into concrete search_queries
+# using the candidate's confirmed role titles and locations. Do not place
+# portal usernames, passwords, cookies, or tokens in this file.
+source_preferences:
+  general:
+    - id: linkedin
+      enabled: true
+      method: node_adapter
+    - id: indeed
+      enabled: true
+      method: manual_link
+    - id: glassdoor
+      enabled: true
+      method: manual_link
+    - id: google_jobs
+      enabled: true
+      method: manual_link
+    - id: company_careers
+      enabled: true
+      method: ats_api_or_browser
+  ats:
+    - id: greenhouse
+      enabled: true
+      method: api
+    - id: lever
+      enabled: true
+      method: api
+    - id: ashby
+      enabled: true
+      method: api
+    - id: workday
+      enabled: true
+      method: api
+  remote:
+    - id: remoteok
+      enabled: false
+      method: node_adapter
+    - id: remotive
+      enabled: false
+      method: node_adapter
+    - id: weworkremotely
+      enabled: false
+      method: node_adapter
+  specialist: []
+
+title_filter:
+  positive: []
+  negative: []
+  seniority_boost:
+    - "Senior"
+    - "Staff"
+    - "Principal"
+    - "Lead"
+    - "Manager"
+    - "Director"
+
+# Onboarding must add concrete, profile-specific queries here. Each item:
+# - name: LinkedIn - target roles
+#   portal: linkedin
+#   query: 'site:linkedin.com/jobs/view ("Role A" OR "Role B") ("City" OR remote)'
+#   enabled: true
+search_queries: []
+
+# Add only companies the candidate actually wants to monitor.
+# - name: Example Company
+#   careers_url: https://example.com/careers
+#   enabled: true
+tracked_companies: []

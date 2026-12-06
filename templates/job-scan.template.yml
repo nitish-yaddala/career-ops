@@ -1,0 +1,97 @@
+schema_version: 1
+preset: general
+
+scan:
+  continue_on_error: true
+  deduplicate: true
+  days: 7
+  max_queries_per_source: 12
+
+# Empty values inherit confirmed roles and locations from config/profile.yml.
+search:
+  queries: []
+  locations: []
+  workplace_types:
+    - remote
+    - hybrid
+    - onsite
+
+# Empty positive filters inherit portals.yml, then target_roles.primary.
+title_filter:
+  positive: []
+  negative: []
+  negative_seniority: []
+
+company_blocklist: []
+
+# Scanner IDs map to reviewed local adapters. Commands and script paths are
+# intentionally not configurable.
+sources:
+  - id: ats_companies
+    enabled: true
+  - id: linkedin
+    enabled: true
+  - id: hiringcafe
+    enabled: false
+  - id: builtin_security
+    enabled: false
+  - id: dice_security
+    enabled: false
+  - id: hn_security
+    enabled: false
+  - id: yc_security
+    enabled: false
+  - id: remotive_security
+    enabled: false
+  - id: htb_jobs
+    enabled: false
+  - id: isecjobs
+    enabled: false
+  - id: aboutdfir
+    enabled: false
+  - id: allegiscyber
+    enabled: false
+  - id: jobicy_security
+    enabled: false
+  - id: remoteok_security
+    enabled: false
+  - id: weworkremotely_security
+    enabled: false
+  - id: staffing_security
+    enabled: false
+  - id: jobbank_ca
+    enabled: false
+  - id: workbc
+    enabled: false
+  - id: ontario_jobs
+    enabled: false
+  - id: saskatchewan_jobs
+    enabled: false
+  - id: new_brunswick_jobs
+    enabled: false
+  - id: newfoundland_labrador_jobs
+    enabled: false
+  - id: pei_jobs
+    enabled: false
+  - id: quebec_jobs
+    enabled: false
+  - id: alberta_jobs
+    enabled: false
+  - id: manitoba_jobs
+    enabled: false
+  - id: nova_scotia_jobs
+    enabled: false
+
+# These broad sources are included by default as user-opened search links.
+# job-scan never bypasses portal login or anti-bot controls.
+manual_sources:
+  - id: indeed
+    enabled: true
+  - id: glassdoor
+    enabled: true
+  - id: google_jobs
+    enabled: true
+
+pipeline:
+  after_scan: career_ops
+  application_submission: manual

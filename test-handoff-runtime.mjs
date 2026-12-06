@@ -1,0 +1,35 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import {runWorkflow,completeAgentTask} from './lib/stage-runner.mjs';
+const root=fs.mkdtempSync(path.join(os.tmpdir(),'career-handoff-runtime-'));
+const context={engineRoot:root,workspaceRoot:root,profileId:'fictional',legacy:false};
+fs.mkdirSync(path.join(root,'config'),{recursive:true});
+fs.writeFileSync(path.join(root,'config/profile.yml'),'candidate:\n  full_name: Fictional Candidate\n  email: fictional@example.test\n  location: Remote\ntarget_roles:\n  primary: [Product Designer]\nlocation:\n  country: United States\n');
+fs.writeFileSync(path.join(root,'config/documents.yml'),'schema_version: 1\npaths:\n  output_root: output\n  staging_root: output/staging\n  interview_root: interview-prep\nartifacts:\n  pdf: false\n  docx: false\n  cover_letter: false\nevidence:\n  enabled: false\n  title: Selected Work\n  source_path: article-digest.md\npresentation:\n  header_location: candidate\n');
+fs.writeFileSync(path.join(root,'cv.md'),'# Fictional Candidate\n\nFictional designer with source-grounded fixture experience.\n');
+fs.mkdirSync(path.join(root,'output/test'),{recursive:true});
+fs.writeFileSync(path.join(root,'output/test/evaluation.md'),'A fictional product designer role with source-grounded eligibility criteria.');
+fs.writeFileSync(path.join(root,'output/test/evaluation.json'),JSON.stringify({decision:'PASS',role_type:'FULL_TIME',reason:'Fictional candidate satisfies this controlled evaluation fixture.',sources:['jd.md']}));
+try{
+ const run=await runWorkflow(context,{from:'evaluate',through:'evaluate',roles:[{id:'test-role',url:'https://example.test/job',directory:'output/test'}]},{readiness:()=>({ready:true,errors:[]}),execute:async()=>({status:'needs_agent'})});
+ const taskPath=path.join(root,run.roles[0].stages.evaluate.task_packet),task=JSON.parse(fs.readFileSync(taskPath));
+ assert.equal(task.handoff_format,'compact-v1','Default agent packet must use compact handoff');
+ assert.ok(fs.existsSync(task.handoff_audit.path));
+ const runPath=path.join(root,'data/runs',run.run_id+'.json'),before=fs.readFileSync(runPath);
+ const auditBefore=fs.readFileSync(task.handoff_audit.path);
+ fs.appendFileSync(task.handoff_audit.path,' ');
+ const result={task_id:task.task_id,profile_id:task.profile_id,run_id:task.run_id,input_key:task.input_key};
+ assert.throws(()=>completeAgentTask(context,run.run_id,task.task_id,result),/handoff audit hash/i);
+ assert.deepEqual(fs.readFileSync(runPath),before,'Rejected audit must not change run state');
+ fs.writeFileSync(task.handoff_audit.path,auditBefore);
+ const downgraded={...task};delete downgraded.handoff_format;delete downgraded.handoff_audit;
+ fs.writeFileSync(taskPath,JSON.stringify(downgraded));
+ assert.throws(()=>completeAgentTask(context,run.run_id,task.task_id,result),/issued compact handoff/i);
+ assert.deepEqual(fs.readFileSync(runPath),before,'Downgraded packet must not change run state');
+ fs.writeFileSync(taskPath,JSON.stringify(task));
+ const completed=completeAgentTask(context,run.run_id,task.task_id,result);
+ assert.equal(completed.roles[0].stages.evaluate.status,'complete','Valid issued compact task must still acknowledge successfully');
+ console.log('Default compact handoff and tamper refusal tests passed.');
+}finally{fs.rmSync(root,{recursive:true,force:true});}

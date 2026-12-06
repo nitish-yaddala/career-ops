@@ -1,0 +1,115 @@
+schema_version: 1
+preset: security
+
+scan:
+  continue_on_error: true
+  deduplicate: true
+  days: 7
+  max_queries_per_source: 18
+
+search:
+  queries:
+    - security engineer
+    - application security engineer
+    - product security engineer
+    - penetration tester
+    - offensive security engineer
+    - cloud security engineer
+  locations: []
+  workplace_types:
+    - remote
+    - hybrid
+    - onsite
+
+title_filter:
+  positive:
+    - security engineer
+    - application security
+    - appsec
+    - product security
+    - penetration tester
+    - pentester
+    - red team
+    - offensive security
+    - security researcher
+    - security consultant
+    - cloud security
+    - devsecops
+    - detection engineer
+    - incident response
+    - threat engineer
+  negative:
+    - physical security
+    - security guard
+    - loss prevention
+  negative_seniority: []
+
+company_blocklist: []
+
+sources:
+  - id: ats_companies
+    enabled: true
+  - id: linkedin
+    enabled: true
+  - id: hiringcafe
+    enabled: true
+  - id: builtin_security
+    enabled: true
+  - id: dice_security
+    enabled: true
+  - id: hn_security
+    enabled: true
+  - id: yc_security
+    enabled: true
+  - id: remotive_security
+    enabled: true
+  - id: htb_jobs
+    enabled: true
+  - id: isecjobs
+    enabled: true
+  - id: aboutdfir
+    enabled: true
+  - id: allegiscyber
+    enabled: true
+  - id: jobicy_security
+    enabled: true
+  - id: remoteok_security
+    enabled: true
+  - id: weworkremotely_security
+    enabled: true
+  - id: staffing_security
+    enabled: true
+  - id: jobbank_ca
+    enabled: auto
+  - id: workbc
+    enabled: auto
+  - id: ontario_jobs
+    enabled: auto
+  - id: saskatchewan_jobs
+    enabled: auto
+  - id: new_brunswick_jobs
+    enabled: auto
+  - id: newfoundland_labrador_jobs
+    enabled: auto
+  - id: pei_jobs
+    enabled: auto
+  - id: quebec_jobs
+    enabled: auto
+  - id: alberta_jobs
+    enabled: auto
+  - id: manitoba_jobs
+    enabled: auto
+  - id: nova_scotia_jobs
+    enabled: auto
+
+manual_sources:
+  - id: indeed
+    enabled: true
+  - id: glassdoor
+    enabled: true
+  - id: google_jobs
+    enabled: true
+
+pipeline:
+  after_scan: career_ops
+  application_submission: manual

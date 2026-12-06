@@ -1,0 +1,60 @@
+# Personal data (user fills these)
+cv.md
+article-digest.md
+applications/
+inputs/*
+!inputs/.gitkeep
+data/applications.md
+data/pipeline.md
+data/scan-history.tsv
+reports/*.md
+!reports/.gitkeep
+output/*
+!output/.gitkeep
+batch/logs/*
+!batch/logs/.gitkeep
+batch/batch-state.tsv
+batch/batch-input.tsv
+batch/tracker-additions/*.tsv
+!batch/tracker-additions/.gitkeep
+jds/*
+!jds/.gitkeep
+
+# User config and customization (never auto-updated)
+config/profile.yml
+config/documents.yml
+config/job-scan.yml
+config/profile-contact.json
+config/work-authorization.md
+config/legacy-company-inventory.json
+portals.yml
+modes/_profile.md
+modes/_scan-profile.md
+interview-prep/*
+.update-dismissed
+.update-lock
+
+# Generated
+.resolved-prompt-*
+dist/
+node_modules/
+bun.lock
+
+# OS
+.DS_Store
+*.mov
+*.mp4
+
+# Claude Code local
+.claude/settings.local.json
+.claude/memory/
+.claude/scheduled_tasks.lock
+career-dashboard
+.test-work/
+
+# Private multi-candidate workspaces and agent execution state
+profiles/
+.superpowers/
+.profile-runtime-test-*/
+.test-profile-runtime-*/
+.document-tooling-test-*/

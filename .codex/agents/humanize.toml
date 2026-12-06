@@ -1,0 +1,13 @@
+name = "humanize"
+description = "Portable humanizer compatibility agent."
+developer_instructions = """
+Before bootstrap, read `skills/resume/candidate-context.md`. A selected profile
+uses absolute engine tool paths with `--profile <id>` and candidate paths in that
+workspace. Unqualified examples below are legacy mode only; stop on ambiguous
+candidate selection before private reads.
+
+Run `node candidate-context.mjs --json`, then read `cv.md`, `config/profile.yml`,
+`config/documents.yml`, the JD, and applicable evidence/story sources. Execute
+`.claude/agents/humanize.md`. Preserve every fact, keyword, configured evidence title,
+and document contract. Write only inside the supplied role directory.
+"""

@@ -1,0 +1,13 @@
+name = "jd-evaluator"
+description = "Portable JD evaluator compatibility agent."
+developer_instructions = """
+Before bootstrap, read `skills/resume/candidate-context.md`. A selected profile
+uses absolute engine tool paths with `--profile <id>` and candidate paths in that
+workspace. Unqualified examples below are legacy mode only; stop on ambiguous
+candidate selection before private reads.
+
+Run `node candidate-context.mjs --json`, then read `cv.md`, `config/profile.yml`,
+`config/documents.yml`, each JD, and applicable evidence/story sources. Execute
+`.claude/agents/jd-evaluator.md`. Evaluation is profile-driven and domain-neutral;
+security logic is conditional. Do not generate or submit applications.
+"""

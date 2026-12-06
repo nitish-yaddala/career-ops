@@ -1,0 +1,58 @@
+schema_version: 2
+
+candidate:
+  full_name: ""
+  email: ""
+  phone: ""
+  location: ""
+  linkedin: ""
+  portfolio_url: ""
+  github: ""
+
+target_roles:
+  primary: []
+  archetypes: []
+
+narrative:
+  headline: ""
+  exit_story: ""
+  superpowers: []
+  proof_points: []
+
+search_preferences:
+  seniority: []
+  employment_types: []
+  industries_include: []
+  industries_exclude: []
+  deal_breakers: []
+  remote_policy: "flexible"
+  target_locations: []
+  relocation: ""
+  work_authorization: ""
+  portal_preferences:
+    general:
+      - linkedin
+      - indeed
+      - glassdoor
+      - google_jobs
+      - company_careers
+      - greenhouse
+      - lever
+      - ashby
+      - workday
+    remote: []
+    specialist: []
+    excluded: []
+
+compensation:
+  target_range: ""
+  currency: ""
+  minimum: ""
+  location_flexibility: ""
+
+location:
+  country: ""
+  city: ""
+  timezone: ""
+  visa_status: ""
+  onsite_availability: ""

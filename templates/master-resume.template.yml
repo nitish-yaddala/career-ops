@@ -1,0 +1,33 @@
+# Private factual inventory. initializeMasterResume fills the selected profile_id.
+# Never put targets, compensation or application layout preferences here.
+schema_version: 1
+metadata:
+  profile_id: ""
+  revision: 1
+sources: []
+identity:
+  profile_reference: config/profile.yml
+employment: []
+career_periods: []
+projects: []
+capabilities: []
+achievements: []
+metrics: []
+evidence: []
+education: []
+credentials: []
+additional_experience: []
+stories: []
+completeness:
+  intake_reference: data/intake.json
+
+# Every substantive factual record needs stable id, original_wording,
+# source_refs, confirmation: {state: draft, revision: 1}, and
+# disclosure: {state: public|candidate_only|approved_sanitized}.
+# Use source_refs: [{source_id: <import-returned-id>, locator: <locator-id-or-all>}]
+# or [{answer_id: <saved-candidate-answer-id>}].
+# approved_sanitized requires candidate-approved approved_wording.
+# Dates are {value: null, precision: unknown, current: false} when unknown.
+# Preserve known precision; year-only dates must never acquire invented months.
+# Explicit field gaps use {status: unknown|not_applicable|declined, note: ""}.
+# See schemas/master-resume.schema.json and docs/MASTER-RESUME.md for field shapes.

@@ -1,0 +1,25 @@
+schema_version: 1
+
+# All destinations are project-relative. Absolute paths and paths outside this
+# project are rejected by the runtime.
+paths:
+  output_root: "output"
+  staging_root: "output/staging"
+  interview_root: "interview-prep"
+
+# These choices control which local artifacts the candidate wants. They do not
+# change shared writing, layout, evidence, or verification quality rules.
+artifacts:
+  pdf: true
+  docx: false
+  cover_letter: true
+
+evidence:
+  enabled: "auto"
+  title: "Selected Evidence"
+  source_path: "article-digest.md"
+
+presentation:
+  # candidate = home/current location, target = first target location,
+  # omit = do not show a location in the document header.
+  header_location: "candidate"

@@ -1,0 +1,13 @@
+name = "portal-scanner"
+description = "Portable job discovery compatibility agent."
+developer_instructions = """
+Before bootstrap, read `skills/resume/candidate-context.md`. A selected profile
+uses absolute engine tool paths with `--profile <id>` and candidate paths in that
+workspace. Unqualified examples below are legacy mode only; stop on ambiguous
+candidate selection before private reads.
+
+Run `node candidate-context.mjs --json`, then read `cv.md`, `config/profile.yml`,
+`config/documents.yml`, and `config/job-scan.yml`. Execute
+`.claude/agents/portal-scanner.md`. Use approved adapters only. Never log in, submit,
+message contacts, or start recurring scans.
+"""

@@ -1,0 +1,1090 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:career-ops:master-resume:1",
+  "title": "Private comprehensive factual master resume",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "metadata",
+    "sources",
+    "identity",
+    "employment",
+    "career_periods",
+    "projects",
+    "capabilities",
+    "achievements",
+    "metrics",
+    "evidence",
+    "education",
+    "credentials",
+    "additional_experience",
+    "stories",
+    "completeness"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "profile_id",
+        "revision"
+      ],
+      "properties": {
+        "profile_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/source"
+      }
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "profile_reference"
+      ],
+      "properties": {
+        "profile_reference": {
+          "const": "config/profile.yml"
+        }
+      }
+    },
+    "employment": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/employment"
+      }
+    },
+    "career_periods": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/careerPeriod"
+      }
+    },
+    "projects": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/project"
+      }
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/capability"
+      }
+    },
+    "achievements": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/achievement"
+      }
+    },
+    "metrics": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/metric"
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidence"
+      }
+    },
+    "education": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/education"
+      }
+    },
+    "credentials": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/credential"
+      }
+    },
+    "additional_experience": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/additionalExperience"
+      }
+    },
+    "stories": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/story"
+      }
+    },
+    "completeness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "intake_reference"
+      ],
+      "properties": {
+        "intake_reference": {
+          "const": "data/intake.json"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "unknown": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "unknown",
+            "not_applicable",
+            "declined"
+          ]
+        },
+        "note": {
+          "type": "string"
+        },
+        "candidate_approved": {
+          "type": "boolean"
+        }
+      }
+    },
+    "text": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "$ref": "#/$defs/unknown"
+        }
+      ]
+    },
+    "date": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "precision",
+        "current"
+      ],
+      "properties": {
+        "value": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "precision": {
+          "enum": [
+            "day",
+            "month",
+            "year",
+            "unknown"
+          ]
+        },
+        "current": {
+          "type": "boolean"
+        },
+        "approximate": {
+          "type": "boolean"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "dates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "start",
+        "end"
+      ],
+      "properties": {
+        "start": {
+          "$ref": "#/$defs/date"
+        },
+        "end": {
+          "$ref": "#/$defs/date"
+        }
+      }
+    },
+    "confirmation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "revision"
+      ],
+      "properties": {
+        "state": {
+          "enum": [
+            "draft",
+            "confirmed",
+            "needs_clarification",
+            "superseded",
+            "excluded"
+          ]
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "reference": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "disclosure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state"
+      ],
+      "properties": {
+        "state": {
+          "enum": [
+            "public",
+            "candidate_only",
+            "approved_sanitized"
+          ]
+        },
+        "approved_wording": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "sourceRef": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "source_id",
+            "locator"
+          ],
+          "properties": {
+            "source_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "locator": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "answer_id"
+          ],
+          "properties": {
+            "answer_id": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      ]
+    },
+    "locator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "character_start",
+        "character_end"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "paragraph": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "character_start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "character_end": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "start_line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "end_line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "section": {
+          "type": "string"
+        }
+      }
+    },
+    "extraction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "method",
+        "locators"
+      ],
+      "properties": {
+        "state": {
+          "enum": [
+            "extracted",
+            "extraction_needed"
+          ]
+        },
+        "method": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason": {
+          "type": "string"
+        },
+        "confidence": {
+          "type": "string"
+        },
+        "text_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "locators": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/locator"
+          }
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "unreadable_pages": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "original_name",
+        "original_path",
+        "sha256",
+        "format",
+        "extraction",
+        "confirmation",
+        "disclosure"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "original_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "original_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "format": {
+          "type": "string",
+          "minLength": 1
+        },
+        "imported_at": {
+          "type": "string"
+        },
+        "extraction": {
+          "$ref": "#/$defs/extraction"
+        },
+        "confirmation": {
+          "$ref": "#/$defs/confirmation"
+        },
+        "disclosure": {
+          "$ref": "#/$defs/disclosure"
+        }
+      }
+    },
+    "record": {
+      "type": "object",
+      "required": [
+        "id",
+        "source_refs",
+        "confirmation",
+        "disclosure",
+        "original_wording"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+        },
+        "source_refs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/sourceRef"
+          }
+        },
+        "confirmation": {
+          "$ref": "#/$defs/confirmation"
+        },
+        "disclosure": {
+          "$ref": "#/$defs/disclosure"
+        },
+        "original_wording": {
+          "$ref": "#/$defs/text"
+        },
+        "dates": {
+          "$ref": "#/$defs/dates"
+        },
+        "role_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "project_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "claim_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "metric_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "capability_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "engagement": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/record"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "client": {
+              "$ref": "#/$defs/text"
+            },
+            "legal_employer": {
+              "$ref": "#/$defs/text"
+            },
+            "relationship": {
+              "$ref": "#/$defs/text"
+            },
+            "scope": {
+              "$ref": "#/$defs/text"
+            },
+            "deliverables": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": []
+        }
+      ]
+    },
+    "employment": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/record"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "employer": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "$ref": "#/$defs/text"
+                },
+                "approved_display_name": {
+                  "$ref": "#/$defs/text"
+                },
+                "aliases": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "industry": {
+                  "$ref": "#/$defs/text"
+                }
+              }
+            },
+            "title": {
+              "$ref": "#/$defs/text"
+            },
+            "employment_type": {
+              "$ref": "#/$defs/text"
+            },
+            "location": {
+              "$ref": "#/$defs/text"
+            },
+            "work_model": {
+              "$ref": "#/$defs/text"
+            },
+            "team": {
+              "$ref": "#/$defs/text"
+            },
+            "ownership": {
+              "$ref": "#/$defs/text"
+            },
+            "responsibilities": {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "$ref": "#/$defs/record"
+                  }
+                ]
+              }
+            },
+            "methods": {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "$ref": "#/$defs/record"
+                  }
+                ]
+              }
+            },
+            "engagements": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/engagement"
+              }
+            },
+            "outcome": {
+              "$ref": "#/$defs/text"
+            },
+            "scope": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "required": []
+        }
+      ]
+    },
+    "careerPeriod": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/record"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "$ref": "#/$defs/text"
+            },
+            "label": {
+              "$ref": "#/$defs/text"
+            },
+            "description": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "required": []
+        }
+      ]
+    },
+    "project": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/record"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "name": {
+              "$ref": "#/$defs/text"
+            },
+            "context": {
+              "$ref": "#/$defs/text"
+            },
+            "purpose": {
+              "$ref": "#/$defs/text"
+            },
+            "users": {
+              "$ref": "#/$defs/text"
+            },
+            "inputs": {
+              "$ref": "#/$defs/text"
+            },
+            "outputs": {
+              "$ref": "#/$defs/text"
+            },
+            "contribution": {
+              "$ref": "#/$defs/text"
+            },
+            "ownership": {
+              "$ref": "#/$defs/text"
+            },
+            "deliverables": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "methods": {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "$ref": "#/$defs/record"
+                  }
+                ]
+              }
+            },
+            "validation": {
+              "$ref": "#/$defs/text"
+            },
+            "dependencies": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "challenges": {
+              "$ref": "#/$defs/text"
+            },
+            "tradeoffs": {
+              "$ref": "#/$defs/text"
+            },
+            "collaborators": {
+              "$ref": "#/$defs/text"
+            },
+            "scope": {
+              "$ref": "#/$defs/text"
+            },
+            "outcome": {
+              "$ref": "#/$defs/text"
+            },
+            "links": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": []
+        }
+      ]
+    },
+    "capability": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/record"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "name": {
+              "$ref": "#/$defs/text"
+            },
+            "context": {
+              "$ref": "#/$defs/text"
+            },
+            "level": {
+              "$ref": "#/$defs/text"
+            },
+            "recency": {
+              "$ref": "#/$defs/date"
+            },
+            "methods": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": []
+        }
+      ]
+    },
+    "achievement": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/record"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "$ref": "#/$defs/text"
+            },
+            "method": {
+              "$ref": "#/$defs/text"
+            },
+            "outcome": {
+              "$ref": "#/$defs/text"
+            },
+            "scope": {
+              "$ref": "#/$defs/text"
+            },
+            "attribution": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "required": []
+        }
+      ]
+    },
+    "metric": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/record"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "definition": {
+              "$ref": "#/$defs/text"
+            },
+            "value": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "$ref": "#/$defs/unknown"
+                }
+              ]
+            },
+            "range": {
+              "type": "object",
+              "properties": {
+                "minimum": {
+                  "type": "number"
+                },
+                "maximum": {
+                  "type": "number"
+                }
+              }
+            },
+            "unit": {
+              "$ref": "#/$defs/text"
+            },
+            "period": {
+              "$ref": "#/$defs/text"
+            },
+            "baseline": {
+              "$ref": "#/$defs/text"
+            },
+            "comparison": {
+              "$ref": "#/$defs/text"
+            },
+            "denominator": {
+              "$ref": "#/$defs/text"
+            },
+            "attribution": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "required": []
+        }
+      ]
+    },
+    "evidence": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/record"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "$ref": "#/$defs/text"
+            },
+            "title": {
+              "$ref": "#/$defs/text"
+            },
+            "detail": {
+              "$ref": "#/$defs/text"
+            },
+            "link": {
+              "$ref": "#/$defs/text"
+            },
+            "system_context": {
+              "$ref": "#/$defs/text"
+            },
+            "methodology": {
+              "$ref": "#/$defs/text"
+            },
+            "finding_class": {
+              "$ref": "#/$defs/text"
+            },
+            "affected_surface": {
+              "$ref": "#/$defs/text"
+            },
+            "impact": {
+              "$ref": "#/$defs/text"
+            },
+            "remediation": {
+              "$ref": "#/$defs/text"
+            },
+            "validation": {
+              "$ref": "#/$defs/text"
+            },
+            "severity": {
+              "$ref": "#/$defs/text"
+            },
+            "severity_issuer": {
+              "$ref": "#/$defs/text"
+            },
+            "advisory": {
+              "$ref": "#/$defs/text"
+            },
+            "individual_contribution": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "required": []
+        }
+      ]
+    },
+    "education": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/record"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "institution": {
+              "$ref": "#/$defs/text"
+            },
+            "degree": {
+              "$ref": "#/$defs/text"
+            },
+            "subject": {
+              "$ref": "#/$defs/text"
+            },
+            "status": {
+              "$ref": "#/$defs/text"
+            },
+            "coursework": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": []
+        }
+      ]
+    },
+    "credential": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/record"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "name": {
+              "$ref": "#/$defs/text"
+            },
+            "issuer": {
+              "$ref": "#/$defs/text"
+            },
+            "status": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "active",
+                    "expired",
+                    "in_progress",
+                    "completed",
+                    "revoked"
+                  ]
+                },
+                {
+                  "$ref": "#/$defs/unknown"
+                }
+              ]
+            },
+            "issued": {
+              "$ref": "#/$defs/date"
+            },
+            "expires": {
+              "$ref": "#/$defs/date"
+            },
+            "link": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "required": []
+        }
+      ]
+    },
+    "additionalExperience": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/record"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "$ref": "#/$defs/text"
+            },
+            "name": {
+              "$ref": "#/$defs/text"
+            },
+            "description": {
+              "$ref": "#/$defs/text"
+            },
+            "contribution": {
+              "$ref": "#/$defs/text"
+            },
+            "outcome": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "required": []
+        }
+      ]
+    },
+    "story": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/record"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "name": {
+              "$ref": "#/$defs/text"
+            },
+            "story_reference": {
+              "$ref": "#/$defs/text"
+            },
+            "situation": {
+              "$ref": "#/$defs/text"
+            },
+            "task": {
+              "$ref": "#/$defs/text"
+            },
+            "action": {
+              "$ref": "#/$defs/text"
+            },
+            "result": {
+              "$ref": "#/$defs/text"
+            },
+            "reflection": {
+              "$ref": "#/$defs/text"
+            },
+            "personal_contribution": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "required": []
+        }
+      ]
+    }
+  }
+}

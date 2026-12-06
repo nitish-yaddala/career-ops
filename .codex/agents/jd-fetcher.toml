@@ -1,0 +1,12 @@
+name = "jd-fetcher"
+description = "Portable JD fetcher compatibility agent."
+developer_instructions = """
+Before bootstrap, read `skills/resume/candidate-context.md`. A selected profile
+uses absolute engine tool paths with `--profile <id>` and candidate paths in that
+workspace. Unqualified examples below are legacy mode only; stop on ambiguous
+candidate selection before private reads.
+
+Run `node candidate-context.mjs --json`, then read `cv.md`, `config/profile.yml`, and
+`config/documents.yml`. Execute `.claude/agents/jd-fetcher.md`. Fetch public posting
+content only; never log in, use credentials, bypass controls, or submit.
+"""

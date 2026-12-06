@@ -1,0 +1,36 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import {runWorkflow,planWorkflow,readRun,completeAgentTask} from './lib/stage-runner.mjs';
+const root=fs.mkdtempSync(path.join(os.tmpdir(),'career-stages-'));
+const context={engineRoot:root,workspaceRoot:root,profileId:'fictional',legacy:false};
+fs.mkdirSync(path.join(root,'config'),{recursive:true});
+fs.writeFileSync(path.join(root,'config/profile.yml'),'fictional fixture only');
+fs.writeFileSync(path.join(root,'cv.md'),'confirmed factual fixture');
+const roles=[{id:'role-one',url:'https://jobs.example.test/one',directory:'output/example/Designer'}];
+let calls=[];
+const execute=async(stage)=>{calls.push(stage);return {status:'complete',outputs:[]};};
+try {
+  const before=fs.readdirSync(root).sort();
+  const planned=await planWorkflow(context,{through:'verify',roles},{readiness:()=>({ready:true,errors:[]})});
+  assert.ok(planned.stages.includes('evaluate'));
+  assert.deepEqual(fs.readdirSync(root).sort(),before);
+  const dry=await runWorkflow(context,{through:'discover',dryRun:true},{readiness:()=>({ready:true,errors:[]}),execute});
+  assert.equal(dry.dry_run,true);assert.deepEqual(calls,[]);assert.deepEqual(fs.readdirSync(root).sort(),before);
+  const run=await runWorkflow(context,{from:'evaluate',through:'write',roles},{readiness:()=>({ready:true,errors:[]}),execute:async()=>({status:'needs_agent'})});
+  assert.equal(run.roles[0].stages.evaluate.status,'needs_agent');
+  assert.notEqual(run.status,'complete');
+  assert.ok(fs.existsSync(path.join(root,run.roles[0].stages.evaluate.task_packet)));
+  const packet=JSON.parse(fs.readFileSync(path.join(root,run.roles[0].stages.evaluate.task_packet)));
+  assert.throws(()=>completeAgentTask({...context,profileId:'another'},run.run_id,packet.task_id,{}),/profile/i);
+  const injected=await runWorkflow(context,{from:'discover',through:'discover',roles:[]},{readiness:()=>({ready:true,errors:[]}),execute});
+  assert.equal(injected.status,'complete');assert.deepEqual(calls,['discover']);
+  const resumed=await runWorkflow(context,{runId:injected.run_id},{readiness:()=>({ready:true,errors:[]}),execute});
+  assert.equal(resumed.status,'complete');assert.deepEqual(calls,['discover']);
+  fs.appendFileSync(path.join(root,'config/profile.yml'),' changed targets');
+  await runWorkflow(context,{runId:injected.run_id},{readiness:()=>({ready:true,errors:[]}),execute});
+  assert.deepEqual(calls,['discover','discover']);
+  assert.equal(readRun(context,run.run_id).profile_id,'fictional');
+  console.log('Stage runner tests passed.');
+} finally {fs.rmSync(root,{recursive:true,force:true});}

@@ -1,0 +1,13 @@
+name = "verifier-fixer-ft"
+description = "Portable full-time verifier compatibility agent."
+developer_instructions = """
+Before bootstrap, read `skills/resume/candidate-context.md`. A selected profile
+uses absolute engine tool paths with `--profile <id>` and candidate paths in that
+workspace. Unqualified examples below are legacy mode only; stop on ambiguous
+candidate selection before private reads.
+
+Run `node candidate-context.mjs --json`, then read `cv.md`, `config/profile.yml`,
+`config/documents.yml`, JD, Match Matrix, and applicable evidence. Execute
+`.claude/agents/verifier-fixer-ft.md`. Enforce the 2-page maximum, configured evidence,
+keyword/bolding gates, and factuality. Never submit.
+"""

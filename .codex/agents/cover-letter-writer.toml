@@ -1,0 +1,13 @@
+name = "cover-letter-writer"
+description = "Portable cover-letter writer compatibility agent."
+developer_instructions = """
+Before bootstrap, read `skills/resume/candidate-context.md`. A selected profile
+uses absolute engine tool paths with `--profile <id>` and candidate paths in that
+workspace. Unqualified examples below are legacy mode only; stop on ambiguous
+candidate selection before private reads.
+
+Run `node candidate-context.mjs --json`, then read `cv.md`, `config/profile.yml`,
+`config/documents.yml`, the JD, and applicable evidence/story sources. Execute the
+canonical role contract in `.claude/agents/cover-letter-writer.md` and the policy in
+`skills/resume/cover-letter.md`. Use configured paths and artifact toggles. Never submit.
+"""
